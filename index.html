@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Стиль монтажей</title>
+<meta name="description" content="Выберите стиль, скопируйте промпт и вставьте в свой Claude: он сам скачает всё нужное и смонтирует ваше видео в том же стиле.">
+<meta property="og:title" content="Стиль монтажей"><meta property="og:description" content="Выберите стиль, скопируйте промпт, получите такой же ролик."><meta property="og:image" content="media/rishta.jpg">
+<style>
+@font-face{font-family:M;src:url(media/m.woff2) format("woff2");font-weight:100 900;font-display:swap}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}body{margin:0;background:#f3f1ec;color:#15191a;font:500 17px/1.55 M,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.05;margin:0;letter-spacing:-.02em;text-wrap:balance}p{margin:0;text-wrap:pretty}a{color:inherit}
+.w{max-width:1240px;margin:auto;padding-inline:max(5vw,18px)}
+header{padding-top:clamp(28px,5vw,64px)}h1{font-size:clamp(36px,6vw,68px);font-weight:800;max-width:15ch}header p{font-size:clamp(17px,1.6vw,20px);max-width:54ch;margin-top:18px}
+nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin-top:clamp(28px,4vw,52px)}
+nav a{position:relative;display:block;aspect-ratio:3/4;overflow:hidden;text-decoration:none;color:#fff}nav a:first-child{grid-column:span 2;aspect-ratio:3/2}nav a:first-child img{position:absolute;inset:0}nav img{width:100%;height:100%;object-fit:cover;object-position:50% 28%;display:block;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+nav span{position:absolute;inset:auto 0 0;padding:60px clamp(10px,2vw,28px) clamp(10px,1.6vw,22px);font-size:clamp(17px,2vw,30px);font-weight:800;letter-spacing:-.02em;background:linear-gradient(transparent,rgba(0,0,0,.72))}
+@media(hover:hover){nav a:hover img{transform:scale(1.04)}}
+.how{padding-block:clamp(40px,6vw,84px)}.how ol{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,48px)}.how li{border-top:3px solid #15191a;padding-top:16px}.how h3{font-size:22px;font-weight:750;margin-bottom:8px}
+h2{font-size:clamp(32px,4.6vw,56px);font-weight:800}
+.st{background:var(--bg);padding-block:clamp(36px,6vw,88px);color:#eafaf8;scroll-margin-top:0;display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:clamp(24px,5vw,80px);padding-inline:max(5vw,18px,calc((100vw - 1240px)/2 + 5vw));align-items:start}
+#hurshed{color:#241608}#komiks{color:#141312}#glubina{color:#eef1f3}#piksel{color:#fff0cf}#kino{color:#fbe9c8}#studio{color:#0b1330}#plakat{color:#160a0c}#choyhona{color:#ffeccb}#maket{color:#20303a}#sled{color:#f6ead6}
+.ph{position:sticky;top:24px}.ph video{width:100%;aspect-ratio:9/16;display:block;background:#000;border-radius:18px;object-fit:cover;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+button{font:700 16px/1.2 M,"Segoe UI",sans-serif;border:0;cursor:pointer;min-height:48px;padding:12px 20px;border-radius:12px;touch-action:manipulation;transition:transform .15s}button:active{transform:scale(.97)}:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.snd{position:absolute;right:12px;top:12px;padding:10px 14px;font-size:14px;background:rgba(0,0,0,.62);color:#fff;min-height:44px}
+.tag{font-size:clamp(19px,2vw,24px);font-weight:700;margin:12px 0 18px}.tx>p:not(.tag){max-width:60ch}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 20px;margin:22px 0 28px}dt{opacity:.75}dd{margin:0;font-weight:700}
+.pr{background:#0b0e0f;color:#e9eceb;border-radius:16px;overflow:hidden}.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:12px 12px 12px 20px;font-weight:700}.cp{background:#f3f1ec;color:#0b0e0f}.cp.ok{background:#1fd1c6}
+pre{margin:0;padding:6px 20px 20px;max-height:330px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:500 14.5px/1.6 M,"Segoe UI",sans-serif}
+.subs{background:#121417;color:#f3f1ec;padding-block:clamp(44px,6vw,96px)}.subs .w>p{max-width:56ch;margin-top:14px;font-size:clamp(17px,1.5vw,19px)}.sg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(28px,4vw,56px) clamp(16px,2.2vw,30px);margin-top:clamp(28px,4vw,48px)}
+.sb{display:flex;flex-direction:column}.sb .ph{position:relative;top:0;max-width:none;margin-bottom:16px}.sb .ph video{border-radius:14px;box-shadow:none}.sb h3{font-size:24px;font-weight:800;color:var(--c)}.sb>p{margin:6px 0 16px;font-size:16px;flex:1}.sb .pr{background:none;border-radius:0;overflow:visible}.sb .cp{width:100%}.sb summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:15px;font-weight:600;opacity:.85}.sb pre{padding:14px;background:#000;border-radius:12px;max-height:260px}.sb .snd{right:8px;top:8px}
+.jump{display:inline-block;margin-top:22px;font-weight:700;text-underline-offset:5px}
+.need{padding-block:clamp(40px,6vw,84px)}.need .g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(28px,5vw,72px);margin-top:30px}.need h3{font-size:20px;margin-bottom:8px}
+footer{background:#15191a;color:#f3f1ec;padding-block:32px;font-size:15px}
+@media(max-width:1180px){.sg{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.sg .cp{width:100%;padding-inline:8px;white-space:normal}
+@media(max-width:820px){.st{grid-template-columns:minmax(0,1fr)}.ph{position:relative;top:0;max-width:340px;width:100%;margin-inline:auto}.how ol,.need .g{grid-template-columns:minmax(0,1fr)}nav{grid-template-columns:repeat(2,minmax(0,1fr))}nav a{aspect-ratio:1}nav a:first-child{aspect-ratio:2}.sg{grid-template-columns:repeat(2,minmax(0,1fr))}.sb .snd{font-size:13px;padding:8px 10px}.cp{width:100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<header><div class="w"><h1>Выберите стиль. Claude смонтирует ролик.</h1><p>Под каждым примером лежит промпт. Скопируйте его, вставьте в свой Claude и дайте своё видео: он сам скачает всё нужное и сделает рилс в этом же стиле.</p><a class="jump" href="#subs">Нужны только субтитры</a></div><nav aria-label="Стили"><a href="#rishta" style="--c:#1FD1C6"><img src="media/rishta.jpg" alt="" width="540" height="960"><span>Ришта</span></a><a href="#kino" style="--c:#F2AE4E"><img src="media/kino.jpg" alt="" width="540" height="960"><span>Кино</span></a><a href="#studio" style="--c:#1B3FD8"><img src="media/studio.jpg" alt="" width="540" height="960"><span>Студия</span></a><a href="#plakat" style="--c:#E5324B"><img src="media/plakat.jpg" alt="" width="540" height="960"><span>Плакат</span></a><a href="#hurshed" style="--c:#D4121A"><img src="media/hurshed.jpg" alt="" width="540" height="960"><span>Хуршед</span></a><a href="#komiks" style="--c:#FFE500"><img src="media/komiks.jpg" alt="" width="540" height="960"><span>Комикс</span></a><a href="#glubina" style="--c:#E8173A"><img src="media/glubina.jpg" alt="" width="540" height="960"><span>Глубина</span></a><a href="#piksel" style="--c:#D2244F"><img src="media/piksel.jpg" alt="" width="540" height="960"><span>Пиксель</span></a><a href="#choyhona" style="--c:#FFC46B"><img src="media/choyhona.jpg" alt="" width="540" height="960"><span>Чойхона</span></a><a href="#maket" style="--c:#EE5F40"><img src="media/maket.jpg" alt="" width="540" height="960"><span>Макет</span></a><a href="#sled" style="--c:#C3131D"><img src="media/sled.jpg" alt="" width="540" height="960"><span>Следствие</span></a></nav></header>
+<section class="how"><div class="w"><h2>Как это работает</h2><ol><li><h3>Снимите видео</h3><p>Говорите в камеру, телефон держите вертикально. Человек виден по пояс, над головой есть место. С зелёным фоном край чище, но подойдёт и обычный.</p></li><li><h3>Скопируйте промпт</h3><p>Нажмите кнопку под понравившимся стилем и вставьте текст в Claude Code или во вкладку Code в приложении Claude.</p></li><li><h3>Проверьте слова</h3><p>Claude покажет пробные кадры и список слов на экране. Поправьте ошибки и заберите готовый ролик.</p></li></ol></div></section>
+<main><article class="st" id="rishta" style="--c:#1FD1C6;--bg:#0d262c"><div class="ph"><video src="media/rishta.mp4" poster="media/rishta.jpg" playsinline loop muted preload="none" aria-label="Пример ролика в стиле Ришта"></video><button class="snd" type="button">Звук</button></div>
+<div class="tx"><h2>Ришта</h2><p class="tag">Одна нить ведёт весь ролик</p><p>Бирюзовая нить обвивает человека, подчёркивает и зачёркивает предметы, а в конце складывается в звезду. Большое слово стоит за головой.</p><dl><dt>Для чего</dt><dd>Объяснения, истории, технологии, образование</dd><dt>Музыка</dt><dd>Ровный тёплый бит</dd></dl>
+<div class="pr"><div class="bar"><span>Промпт</span><button class="cp" type="button">Скопировать промпт</button></div><pre tabindex="0">Смонтируй из моего видео вертикальный рилс в стиле «Ришта».
+
+Как выглядит стиль: Бирюзовая нить обвивает человека, подчёркивает и зачёркивает предметы, а в конце складывается в звезду. Большое слово стоит за головой.
+Пример готового ролика: https://alamovtjk.github.io/montazh-style/media/rishta.mp4
+
+Мне нужен именно этот стиль, поэтому не придумывай свой монтаж, а возьми готовый набор:
+1. Спроси у меня путь к видео, если я его ещё не дал. На видео человек говорит в камеру. Исходник не меняй.
+2. Создай новую папку для ролика и скачай в неё набор: https://alamovtjk.github.io/montazh-style/kit.zip
+   Проверь SHA-256 архива: 29b350a511d7c9c2ef2ec247afb7beee1d0de35a0a9ef7a915c13586ed6cc409
+   Если сумма другая, остановись и скажи мне.
+3. Распакуй архив. В нём обычный открытый код (Python и HTML), шрифт и инструкция. Просмотри montazh.py, прежде чем запускать.
+4. Прочитай kit/INSTRUCTION.md и kit/styles/rishta.md и сделай всё по шагам. Команды выполняй сам, мне объясняй простыми словами.
+5. Если нужно что-то установить (например, Python), сначала скажи мне, что именно и зачем.
+6. Перед полным рендером посмотри пробные кадры и исправь ошибки: обрезанные слова, наложения, слово не в такт речи.
+7. Отдай готовый result.mp4 и список слов на экране, чтобы я проверил написание.
+
+Моё видео остаётся на моём компьютере, никуда его не загружай.</pre></div></div></article><article class="st" id="kino" style="--c:#F2AE4E;--bg:#46250f"><div class="ph"><video src="media/kino.mp4" poster="media/kino.jpg" playsinline loop muted preload="none" aria-label="Пример ролика в стиле Кино"></video><button class="snd" type="button">Звук</button></div>
+<div class="tx"><h2>Кино</h2><p class="tag">Тёплый свет, тень и тревога</p><p>Кадр как из фильма: янтарный свет, чёрные полосы, плёночное зерно. Слова проявляются из размытия, за спиной встают тёмные силуэты.</p><dl><dt>Для чего</dt><dd>Опасность, обман, тайна, личные истории</dd><dt>Музыка</dt><dd>Стук сердца и низкий гул</dd></dl>
+<div class="pr"><div class="bar"><span>Промпт</span><button class="cp" type="button">Скопировать промпт</button></div><pre tabindex="0">Смонтируй из моего видео вертикальный рилс в стиле «Кино».
+
+Как выглядит стиль: Кадр как из фильма: янтарный свет, чёрные полосы, плёночное зерно. Слова проявляются из размытия, за спиной встают тёмные силуэты.
+Пример готового ролика: https://alamovtjk.github.io/montazh-style/media/kino.mp4
+
+Мне нужен именно этот стиль, поэтому не придумывай свой монтаж, а возьми готовый набор:
+1. Спроси у меня путь к видео, если я его ещё не дал. На видео человек говорит в камеру. Исходник не меняй.
+2. Создай новую папку для ролика и скачай в неё набор: https://alamovtjk.github.io/montazh-style/kit.zip
+   Проверь SHA-256 архива: 29b350a511d7c9c2ef2ec247afb7beee1d0de35a0a9ef7a915c13586ed6cc409
+   Если сумма другая, остановись и скажи мне.
+3. Распакуй архив. В нём обычный открытый код (Python и HTML), шрифт и инструкция. Просмотри montazh.py, прежде чем запускать.
+4. Прочитай kit/INSTRUCTION.md и kit/styles/kino.md и сделай всё по шагам. Команды выполняй сам, мне объясняй простыми словами.
+5. Если нужно что-то установить (например, Python), сначала скажи мне, что именно и зачем.
+6. Перед полным рендером посмотри пробные кадры и исправь ошибки: обрезанные слова, наложения, слово не в такт речи.
+7. Отдай готовый result.mp4 и список слов на экране, чтобы я проверил написание.
+
+Моё видео остаётся на моём компьютере, никуда его не загружай.</pre></div></div></article><article class="st" id="studio" style="--c:#1B3FD8;--bg:#e8edf6"><div class="ph"><video src="media/studio.mp4" poster="media/studio.jpg" playsinline loop muted preload="none" aria-label="Пример ролика в стиле Студия"></video><button class="snd" type="button">Звук</button></div>
+<div class="tx"><h2>Студия</h2><p class="tag">Светло, чисто и по делу</p><p>Белый и синий фон, белая обводка вокруг человека, наклонные крупные слова и аккуратные карточки. Переход широкими цветными полосами.</p><dl><dt>Для чего</dt><dd>Советы, списки, услуги, бизнес, новости</dd><dt>Музыка</dt><dd>Лёгкая и светлая</dd></dl>
+<div class="pr"><div class="bar"><span>Промпт</span><button class="cp" type="button">Скопировать промпт</button></div><pre tabindex="0">Смонтируй из моего видео вертикальный рилс в стиле «Студия».
+
+Как выглядит стиль: Белый и синий фон, белая обводка вокруг человека, наклонные крупные слова и аккуратные карточки. Переход широкими цветными полосами.
+Пример готового ролика: https://alamovtjk.github.io/montazh-style/media/studio.mp4
+
+Мне нужен именно этот стиль, поэтому не придумывай свой монтаж, а возьми готовый набор:
+1. Спроси у меня путь к видео, если я его ещё не дал. На видео человек говорит в камеру. Исходник не меняй.
+2. Создай новую папку для ролика и скачай в неё набор: https://alamovtjk.github.io/montazh-style/kit.zip
+   Проверь SHA-256 архива: 29b350a511d7c9c2ef2ec247afb7beee1d0de35a0a9ef7a915c13586ed6cc409
+   Если сумма другая, остановись и скажи мне.
+3. Распакуй архив. В нём обычный открытый код (Python и HTML), шрифт и инструкция. Просмотри montazh.py, прежде чем запускать.
+4. Прочитай kit/INSTRUCTION.md и kit/styles/studio.md и сделай всё по шагам. Команды выполняй сам, мне объясняй простыми словами.
+5. Если нужно что-то установить (например, Python), сначала скажи мне, что именно и зачем.
+6. Перед полным рендером посмотри пробные кадры и исправь ошибки: обрезанные слова, наложения, слово не в такт речи.
+7. Отдай готовый result.mp4 и список слов на экране, чтобы я проверил написание.
+
+Моё видео остаётся на моём компьютере, никуда его не загружай.</pre></div></div></article><article class="st" id="plakat" style="--c:#E5324B;--bg:#E5324B"><div class="ph"><video src="media/plakat.mp4" poster="media/plakat.jpg" playsinline loop muted preload="none" aria-label="Пример ролика в стиле Плакат"></video><button class="snd" type="button">Звук</button></div>
+<div class="tx"><h2>Плакат</h2><p class="tag">Удар, запрет, приговор</p><p>Красный, чёрный и белый. Человек чёрно-белый, как вырезанный из газеты, слова бьют полосами на каждый удар музыки, движение нарочно резкое.</p><dl><dt>Для чего</dt><dd>Запреты, ошибки, мифы, громкие мнения</dd><dt>Музыка</dt><dd>Тяжёлые удары</dd></dl>
+<div class="pr"><div class="bar"><span>Промпт</span><button class="cp" type="button">Скопировать промпт</button></div><pre tabindex="0">Смонтируй из моего видео вертикальный рилс в стиле «Плакат».
+
+Как выглядит стиль: Красный, чёрный и белый. Человек чёрно-белый, как вырезанный из газеты, слова бьют полосами на каждый удар музыки, движение нарочно резкое.
+Пример готового ролика: https://alamovtjk.github.io/montazh-style/media/plakat.mp4
+
+Мне нужен именно этот стиль, поэтому не придумывай свой монтаж, а возьми готовый набор:
+1. Спроси у меня путь к видео, если я его ещё не дал. На видео человек говорит в камеру. Исходник не меняй.
+2. Создай новую папку для ролика и скачай в неё набор: https://alamovtjk.github.io/montazh-style/kit.zip
+   Проверь SHA-256 архива: 29b350a511d7c9c2ef2ec247afb7beee1d0de35a0a9ef7a915c13586ed6cc409
+   Если сумма другая, остановись и скажи мне.
+3. Распакуй архив. В нём обычный открытый код (Python и HTML), шрифт и инструкция. Просмотри montazh.py, прежде чем запускать.
+4. Прочитай kit/INSTRUCTION.md и kit/styles/plakat.md и сделай всё по шагам. Команды выполняй сам, мне объясняй простыми словами.
+5. Если нужно что-то установить (например, Python), сначала скажи мне, что именно и зачем.
+6. Перед полным рендером посмотри пробные кадры и исправь ошибки: обрезанные слова, наложения, слово не в такт речи.
+7. Отдай готовый result.mp4 и список слов на экране, чтобы я проверил написание.
+
+Моё видео остаётся на моём компьютере, никуда его не загружай.</pre></div></div></article><article class="st" id="hurshed" style="--c:#D4121A;--bg:#ecdcc0"><div class="ph"><video src="media/hurshed.mp4" poster="media/hurshed.jpg" playsinline loop muted preload="none" aria-label="Пример ролика в стиле Хуршед"></video><button class="snd" type="button">Звук</button></div>
+<div class="tx"><h2>Хуршед</h2><p class="tag">Красное солнце за спиной</p><p>Тёплый песочный фон и красный круг за головой, слово идёт по его дуге. Главные слова огромные, выводы жёлтые, а новая сцена открывается из красного солнца.</p><dl><dt>Для чего</dt><dd>Личный бренд, путь, опыт, путешествия</dd><dt>Музыка</dt><dd>Глубокий бас и ручной барабан</dd></dl>
+<div class="pr"><div class="bar"><span>Промпт</span><button class="cp" type="button">Скопировать промпт</button></div><pre tabindex="0">Смонтируй из моего видео вертикальный рилс в стиле «Хуршед».
+
+Как выглядит стиль: Тёплый песочный фон и красный круг за головой, слово идёт по его дуге. Главные слова огромные, выводы жёлтые, а новая сцена открывается из красного солнца.
+Пример готового ролика: https://alamovtjk.github.io/montazh-style/media/hurshed.mp4
+
+Мне нужен именно этот стиль, поэтому не придумывай свой монтаж, а возьми готовый набор:
+1. Спроси у меня путь к видео, если я его ещё не дал. На видео человек говорит в камеру. Исходник не меняй.
+2. Создай новую папку для ролика и скачай в неё набор: https://alamovtjk.github.io/montazh-style/kit.zip
+   Проверь SHA-256 архива: 29b350a511d7c9c2ef2ec247afb7beee1d0de35a0a9ef7a915c13586ed6cc409
+   Если сумма другая, остановись и скажи мне.
+3. Распакуй архив. В нём обычный открытый код (Python и HTML), шрифт и инструкция. Просмотри montazh.py, прежде чем запускать.
+4. Прочитай kit/INSTRUCTION.md и kit/styles/hurshed.md и сделай всё по шагам. Команды выполняй сам, мне объясняй простыми словами.
+5. Если нужно что-то установить (например, Python), сначала скажи мне, что именно и зачем.
+6. Перед полным рендером посмотри пробные кадры и исправь ошибки: обрезанные слова, наложения, слово не в такт речи.
+7. Отдай готовый result.mp4 и список слов на экране, чтобы я проверил написание.
+
+Моё видео остаётся на моём компьютере, никуда его не загружай.</pre></div></div></article><article class="st" id="komiks" style="--c:#FFE500;--bg:#FFE500"><div class="ph"><video src="media/komiks.mp4" poster="media/komiks.jpg" playsinline loop muted preload="none" aria-label="Пример ролика в стиле Комикс"></video><button class="snd" type="button">Звук</button></div>
+<div class="tx"><h2>Комикс</h2><p class="tag">Говорящие облака и газета</p><p>Жёлтое облако с главным словом, белый контур вокруг человека, страницы комикса и газета, где важное обводят красным маркером.</p><dl><dt>Для чего</dt><dd>Истории, юмор, разборы, советы</dd><dt>Музыка</dt><dd>Бодрый бит с короткими духовыми</dd></dl>
+<div class="pr"><div class="bar"><span>Промпт</span><button class="cp" type="button">Скопировать промпт</button></div><pre tabindex="0">Смонтируй из моего видео вертикальный рилс в стиле «Комикс».
+
+Как выглядит стиль: Жёлтое облако с главным словом, белый контур вокруг человека, страницы комикса и газета, где важное обводят красным маркером.
+Пример готового ролика: https://alamovtjk.github.io/montazh-style/media/komiks.mp4
+
+Мне нужен именно этот стиль, поэтому не придумывай свой монтаж, а возьми готовый набор:
+1. Спроси у меня путь к видео, если я его ещё не дал. На видео человек говорит в камеру. Исходник не меняй.
+2. Создай новую папку для ролика и скачай в неё набор: https://alamovtjk.github.io/montazh-style/kit.zip
+   Проверь SHA-256 архива: 29b350a511d7c9c2ef2ec247afb7beee1d0de35a0a9ef7a915c13586ed6cc409
+   Если сумма другая, остановись и скажи мне.
+3. Распакуй архив. В нём обычный открытый код (Python и HTML), шрифт и инструкция. Просмотри montazh.py, прежде чем запускать.
+4. Прочитай kit/INSTRUCTION.md и kit/styles/komiks.md и сделай всё по шагам. Команды выполняй сам, мне объясняй простыми словами.
+5. Если нужно что-то установить (например, Python), сначала скажи мне, что именно и зачем.
+6. Перед полным рендером посмотри пробные кадры и исправь ошибки: обрезанные слова, наложения, слово не в такт речи.
+7. Отдай готовый result.mp4 и список слов на экране, чтобы я проверил написание.
+
+Моё видео остаётся на моём компьютере, никуда его не загружай.</pre></div></div></article><article class="st" id="glubina" style="--c:#E8173A;--bg:#0b0d10"><div class="ph"><video src="media/glubina.mp4" poster="media/glubina.jpg" playsinline loop muted preload="none" aria-label="Пример ролика в стиле Глубина"></video><button class="snd" type="button">Звук</button></div>
+<div class="tx"><h2>Глубина</h2><p class="tag">Тёмная комната и огромная цифра</p><p>Тёмная комната с оранжевым светом. Слово проступает из размытия прямо на груди, а перед камерой проплывает огромная красная цифра.</p><dl><dt>Для чего</dt><dd>Топ-3, подборки, обзоры сайтов и программ</dd><dt>Музыка</dt><dd>Медленный тёмный бит с паузами</dd></dl>
+<div class="pr"><div class="bar"><span>Промпт</span><button class="cp" type="button">Скопировать промпт</button></div><pre tabindex="0">Смонтируй из моего видео вертикальный рилс в стиле «Глубина».
+
+Как выглядит стиль: Тёмная комната с оранжевым светом. Слово проступает из размытия прямо на груди, а перед камерой проплывает огромная красная цифра.
+Пример готового ролика: https://alamovtjk.github.io/montazh-style/media/glubina.mp4
+
+Мне нужен именно этот стиль, поэтому не придумывай свой монтаж, а возьми готовый набор:
+1. Спроси у меня путь к видео, если я его ещё не дал. На видео человек говорит в камеру. Исходник не меняй.
+2. Создай новую папку для ролика и скачай в неё набор: https://alamovtjk.github.io/montazh-style/kit.zip
+   Проверь SHA-256 архива: 29b350a511d7c9c2ef2ec247afb7beee1d0de35a0a9ef7a915c13586ed6cc409
+   Если сумма другая, остановись и скажи мне.
+3. Распакуй архив. В нём обычный открытый код (Python и HTML), шрифт и инструкция. Просмотри montazh.py, прежде чем запускать.
+4. Прочитай kit/INSTRUCTION.md и kit/styles/glubina.md и сделай всё по шагам. Команды выполняй сам, мне объясняй простыми словами.
+5. Если нужно что-то установить (например, Python), сначала скажи мне, что именно и зачем.
+6. Перед полным рендером посмотри пробные кадры и исправь ошибки: обрезанные слова, наложения, слово не в такт речи.
+7. Отдай готовый result.mp4 и список слов на экране, чтобы я проверил написание.
+
+Моё видео остаётся на моём компьютере, никуда его не загружай.</pre></div></div></article><article class="st" id="piksel" style="--c:#D2244F;--bg:#6b130f"><div class="ph"><video src="media/piksel.mp4" poster="media/piksel.jpg" playsinline loop muted preload="none" aria-label="Пример ролика в стиле Пиксель"></video><button class="snd" type="button">Звук</button></div>
+<div class="tx"><h2>Пиксель</h2><p class="tag">Башня из букв и пиксельные слова</p><p>Красная кирпичная комната, кремовое слово в высоту всей стены и пиксельные буквы, которые собираются со щелчками. Сцены сменяются точками, как в печати.</p><dl><dt>Для чего</dt><dd>Недвижимость, услуги, сравнения, объяснения</dd><dt>Музыка</dt><dd>Тёплый бит и ноты старых игр</dd></dl>
+<div class="pr"><div class="bar"><span>Промпт</span><button class="cp" type="button">Скопировать промпт</button></div><pre tabindex="0">Смонтируй из моего видео вертикальный рилс в стиле «Пиксель».
+
+Как выглядит стиль: Красная кирпичная комната, кремовое слово в высоту всей стены и пиксельные буквы, которые собираются со щелчками. Сцены сменяются точками, как в печати.
+Пример готового ролика: https://alamovtjk.github.io/montazh-style/media/piksel.mp4
+
+Мне нужен именно этот стиль, поэтому не придумывай свой монтаж, а возьми готовый набор:
+1. Спроси у меня путь к видео, если я его ещё не дал. На видео человек говорит в камеру. Исходник не меняй.
+2. Создай новую папку для ролика и скачай в неё набор: https://alamovtjk.github.io/montazh-style/kit.zip
+   Проверь SHA-256 архива: 29b350a511d7c9c2ef2ec247afb7beee1d0de35a0a9ef7a915c13586ed6cc409
+   Если сумма другая, остановись и скажи мне.
+3. Распакуй архив. В нём обычный открытый код (Python и HTML), шрифт и инструкция. Просмотри montazh.py, прежде чем запускать.
+4. Прочитай kit/INSTRUCTION.md и kit/styles/piksel.md и сделай всё по шагам. Команды выполняй сам, мне объясняй простыми словами.
+5. Если нужно что-то установить (например, Python), сначала скажи мне, что именно и зачем.
+6. Перед полным рендером посмотри пробные кадры и исправь ошибки: обрезанные слова, наложения, слово не в такт речи.
+7. Отдай готовый result.mp4 и список слов на экране, чтобы я проверил написание.
+
+Моё видео остаётся на моём компьютере, никуда его не загружай.</pre></div></div></article><article class="st" id="choyhona" style="--c:#FFC46B;--bg:#5a2c12"><div class="ph"><video src="media/choyhona.mp4" poster="media/choyhona.jpg" playsinline loop muted preload="none" aria-label="Пример ролика в стиле Чойхона"></video><button class="snd" type="button">Звук</button></div>
+<div class="tx"><h2>Чойхона</h2><p class="tag">Вечер, фонари и горячий чай</p><p>Чайхана на закате: резные колонны, решётчатое окно, фонари покачиваются, от чайника идёт пар. Слова зажигаются тёплым светом, сцены сменяются за резными дверями.</p><dl><dt>Для чего</dt><dd>Истории, советы, традиции, еда и гостеприимство</dd><dt>Музыка</dt><dd>Дутар и дойра, пиала звенит на словах</dd></dl>
+<div class="pr"><div class="bar"><span>Промпт</span><button class="cp" type="button">Скопировать промпт</button></div><pre tabindex="0">Смонтируй из моего видео вертикальный рилс в стиле «Чойхона».
+
+Как выглядит стиль: Чайхана на закате: резные колонны, решётчатое окно, фонари покачиваются, от чайника идёт пар. Слова зажигаются тёплым светом, сцены сменяются за резными дверями.
+Пример готового ролика: https://alamovtjk.github.io/montazh-style/media/choyhona.mp4
+
+Мне нужен именно этот стиль, поэтому не придумывай свой монтаж, а возьми готовый набор:
+1. Спроси у меня путь к видео, если я его ещё не дал. На видео человек говорит в камеру. Исходник не меняй.
+2. Создай новую папку для ролика и скачай в неё набор: https://alamovtjk.github.io/montazh-style/kit.zip
+   Проверь SHA-256 архива: 29b350a511d7c9c2ef2ec247afb7beee1d0de35a0a9ef7a915c13586ed6cc409
+   Если сумма другая, остановись и скажи мне.
+3. Распакуй архив. В нём обычный открытый код (Python и HTML), шрифт и инструкция. Просмотри montazh.py, прежде чем запускать.
+4. Прочитай kit/INSTRUCTION.md и kit/styles/choyhona.md и сделай всё по шагам. Команды выполняй сам, мне объясняй простыми словами.
+5. Если нужно что-то установить (например, Python), сначала скажи мне, что именно и зачем.
+6. Перед полным рендером посмотри пробные кадры и исправь ошибки: обрезанные слова, наложения, слово не в такт речи.
+7. Отдай готовый result.mp4 и список слов на экране, чтобы я проверил написание.
+
+Моё видео остаётся на моём компьютере, никуда его не загружай.</pre></div></div></article><article class="st" id="maket" style="--c:#EE5F40;--bg:#dcecee"><div class="ph"><video src="media/maket.mp4" poster="media/maket.jpg" playsinline loop muted preload="none" aria-label="Пример ролика в стиле Макет"></video><button class="snd" type="button">Звук</button></div>
+<div class="tx"><h2>Макет</h2><p class="tag">Бумажный город растёт под слова</p><p>Человек стоит посреди бумажного города. Дома и главное слово вырастают из земли по буквам, по дороге едут машинки, облака висят на нитках. Сцены складываются, как книжка-раскладушка.</p><dl><dt>Для чего</dt><dd>Недвижимость, бизнес, город, планы и цифры</dd><dt>Музыка</dt><dd>Лёгкая деревянная маримба</dd></dl>
+<div class="pr"><div class="bar"><span>Промпт</span><button class="cp" type="button">Скопировать промпт</button></div><pre tabindex="0">Смонтируй из моего видео вертикальный рилс в стиле «Макет».
+
+Как выглядит стиль: Человек стоит посреди бумажного города. Дома и главное слово вырастают из земли по буквам, по дороге едут машинки, облака висят на нитках. Сцены складываются, как книжка-раскладушка.
+Пример готового ролика: https://alamovtjk.github.io/montazh-style/media/maket.mp4
+
+Мне нужен именно этот стиль, поэтому не придумывай свой монтаж, а возьми готовый набор:
+1. Спроси у меня путь к видео, если я его ещё не дал. На видео человек говорит в камеру. Исходник не меняй.
+2. Создай новую папку для ролика и скачай в неё набор: https://alamovtjk.github.io/montazh-style/kit.zip
+   Проверь SHA-256 архива: 29b350a511d7c9c2ef2ec247afb7beee1d0de35a0a9ef7a915c13586ed6cc409
+   Если сумма другая, остановись и скажи мне.
+3. Распакуй архив. В нём обычный открытый код (Python и HTML), шрифт и инструкция. Просмотри montazh.py, прежде чем запускать.
+4. Прочитай kit/INSTRUCTION.md и kit/styles/maket.md и сделай всё по шагам. Команды выполняй сам, мне объясняй простыми словами.
+5. Если нужно что-то установить (например, Python), сначала скажи мне, что именно и зачем.
+6. Перед полным рендером посмотри пробные кадры и исправь ошибки: обрезанные слова, наложения, слово не в такт речи.
+7. Отдай готовый result.mp4 и список слов на экране, чтобы я проверил написание.
+
+Моё видео остаётся на моём компьютере, никуда его не загружай.</pre></div></div></article><article class="st" id="sled" style="--c:#C3131D;--bg:#3a1e0d"><div class="ph"><video src="media/sled.mp4" poster="media/sled.jpg" playsinline loop muted preload="none" aria-label="Пример ролика в стиле Следствие"></video><button class="snd" type="button">Звук</button></div>
+<div class="tx"><h2>Следствие</h2><p class="tag">Доска, фото и красная нитка</p><p>Доска следователя: фото прикалывают на словах, красная нитка тянется от факта к факту, главное слово на рваной бумаге. Новая сцена открывается вспышкой фотоаппарата.</p><dl><dt>Для чего</dt><dd>Разоблачения, тайны, безопасность, разборы</dd><dt>Музыка</dt><dd>Часы, низкий пульс и редкая нота рояля</dd></dl>
+<div class="pr"><div class="bar"><span>Промпт</span><button class="cp" type="button">Скопировать промпт</button></div><pre tabindex="0">Смонтируй из моего видео вертикальный рилс в стиле «Следствие».
+
+Как выглядит стиль: Доска следователя: фото прикалывают на словах, красная нитка тянется от факта к факту, главное слово на рваной бумаге. Новая сцена открывается вспышкой фотоаппарата.
+Пример готового ролика: https://alamovtjk.github.io/montazh-style/media/sled.mp4
+
+Мне нужен именно этот стиль, поэтому не придумывай свой монтаж, а возьми готовый набор:
+1. Спроси у меня путь к видео, если я его ещё не дал. На видео человек говорит в камеру. Исходник не меняй.
+2. Создай новую папку для ролика и скачай в неё набор: https://alamovtjk.github.io/montazh-style/kit.zip
+   Проверь SHA-256 архива: 29b350a511d7c9c2ef2ec247afb7beee1d0de35a0a9ef7a915c13586ed6cc409
+   Если сумма другая, остановись и скажи мне.
+3. Распакуй архив. В нём обычный открытый код (Python и HTML), шрифт и инструкция. Просмотри montazh.py, прежде чем запускать.
+4. Прочитай kit/INSTRUCTION.md и kit/styles/sled.md и сделай всё по шагам. Команды выполняй сам, мне объясняй простыми словами.
+5. Если нужно что-то установить (например, Python), сначала скажи мне, что именно и зачем.
+6. Перед полным рендером посмотри пробные кадры и исправь ошибки: обрезанные слова, наложения, слово не в такт речи.
+7. Отдай готовый result.mp4 и список слов на экране, чтобы я проверил написание.
+
+Моё видео остаётся на моём компьютере, никуда его не загружай.</pre></div></div></article><section class="subs" id="subs"><div class="w"><h2>Субтитры</h2><p>Отдельно от стилей. Ложатся на готовое видео с одним человеком в кадре: монтаж, фон и музыка остаются вашими. Слова встают вокруг головы, камера слегка едет за ними.</p><div class="sg"><article class="sb" style="--c:#F8E11A"><div class="ph"><video src="media/sub-hikoya.mp4" poster="media/sub-hikoya.jpg" playsinline loop muted preload="none" aria-label="Пример субтитров Ҳикоя"></video><button class="snd" type="button">Звук</button></div><h3>Ҳикоя</h3><p>Слова сцеплены в тугой блок возле головы, фраза обнимает шею дугой, главное слово пишется светящимся почерком.</p><div class="pr"><button class="cp" type="button">Скопировать промпт</button><details><summary>Посмотреть промпт</summary><pre tabindex="0">Сделай на моём видео субтитры «Ҳикоя».
+
+Как они выглядят: Слова сцеплены в тугой блок возле головы, фраза обнимает шею дугой, главное слово пишется светящимся почерком.
+Пример: https://alamovtjk.github.io/montazh-style/media/sub-hikoya.mp4
+
+Не придумывай свой вид, возьми готовый набор:
+1. Спроси у меня путь к видео, если я его ещё не дал. Исходник не меняй, монтаж и фон оставь как есть, камера может слегка приближаться.
+2. Создай новую папку и скачай в неё набор: https://alamovtjk.github.io/montazh-style/kit.zip
+   Проверь SHA-256 архива: 29b350a511d7c9c2ef2ec247afb7beee1d0de35a0a9ef7a915c13586ed6cc409
+   Если сумма другая, остановись и скажи мне.
+3. Распакуй архив. В нём обычный открытый код (Python и HTML), шрифт и инструкция. Просмотри montazh.py, прежде чем запускать.
+4. Прочитай kit/INSTRUCTION.md и сделай всё по разделу «Только субтитры», вид субтитров: &quot;hikoya&quot;. Команды выполняй сам, мне объясняй простыми словами.
+5. Если нужно что-то установить или скачать (Python, модель речи, модель для лица и фигуры), сначала скажи мне, что именно, сколько весит и зачем.
+6. Перед полным рендером исправь ошибки в словах и посмотри пробные кадры: слова не закрывают глаза и рот и не выходят за край. Если фраза мешает, поменяй ей место (layout).
+7. Отдай готовый result.mp4 и весь текст субтитров, чтобы я проверил написание.
+
+Моё видео остаётся на моём компьютере, никуда его не загружай.</pre></details></div></article><article class="sb" style="--c:#FBA41C"><div class="ph"><video src="media/sub-zarrin.mp4" poster="media/sub-zarrin.jpg" playsinline loop muted preload="none" aria-label="Пример субтитров Заррин"></video><button class="snd" type="button">Звук</button></div><h3>Заррин</h3><p>Огромное золотое слово за головой, дуга над волосами, крупные белые слова поверх кадра.</p><div class="pr"><button class="cp" type="button">Скопировать промпт</button><details><summary>Посмотреть промпт</summary><pre tabindex="0">Сделай на моём видео субтитры «Заррин».
+
+Как они выглядят: Огромное золотое слово за головой, дуга над волосами, крупные белые слова поверх кадра.
+Пример: https://alamovtjk.github.io/montazh-style/media/sub-zarrin.mp4
+
+Не придумывай свой вид, возьми готовый набор:
+1. Спроси у меня путь к видео, если я его ещё не дал. Исходник не меняй, монтаж и фон оставь как есть, камера может слегка приближаться.
+2. Создай новую папку и скачай в неё набор: https://alamovtjk.github.io/montazh-style/kit.zip
+   Проверь SHA-256 архива: 29b350a511d7c9c2ef2ec247afb7beee1d0de35a0a9ef7a915c13586ed6cc409
+   Если сумма другая, остановись и скажи мне.
+3. Распакуй архив. В нём обычный открытый код (Python и HTML), шрифт и инструкция. Просмотри montazh.py, прежде чем запускать.
+4. Прочитай kit/INSTRUCTION.md и сделай всё по разделу «Только субтитры», вид субтитров: &quot;zarrin&quot;. Команды выполняй сам, мне объясняй простыми словами.
+5. Если нужно что-то установить или скачать (Python, модель речи, модель для лица и фигуры), сначала скажи мне, что именно, сколько весит и зачем.
+6. Перед полным рендером исправь ошибки в словах и посмотри пробные кадры: слова не закрывают глаза и рот и не выходят за край. Если фраза мешает, поменяй ей место (layout).
+7. Отдай готовый result.mp4 и весь текст субтитров, чтобы я проверил написание.
+
+Моё видео остаётся на моём компьютере, никуда его не загружай.</pre></details></div></article><article class="sb" style="--c:#FFD400"><div class="ph"><video src="media/sub-soya.mp4" poster="media/sub-soya.jpg" playsinline loop muted preload="none" aria-label="Пример субтитров Соя"></video><button class="snd" type="button">Звук</button></div><h3>Соя</h3><p>Тонкая и жирная строка с длинной мягкой тенью, главное слово жёлтое или красное на всю высоту.</p><div class="pr"><button class="cp" type="button">Скопировать промпт</button><details><summary>Посмотреть промпт</summary><pre tabindex="0">Сделай на моём видео субтитры «Соя».
+
+Как они выглядят: Тонкая и жирная строка с длинной мягкой тенью, главное слово жёлтое или красное на всю высоту.
+Пример: https://alamovtjk.github.io/montazh-style/media/sub-soya.mp4
+
+Не придумывай свой вид, возьми готовый набор:
+1. Спроси у меня путь к видео, если я его ещё не дал. Исходник не меняй, монтаж и фон оставь как есть, камера может слегка приближаться.
+2. Создай новую папку и скачай в неё набор: https://alamovtjk.github.io/montazh-style/kit.zip
+   Проверь SHA-256 архива: 29b350a511d7c9c2ef2ec247afb7beee1d0de35a0a9ef7a915c13586ed6cc409
+   Если сумма другая, остановись и скажи мне.
+3. Распакуй архив. В нём обычный открытый код (Python и HTML), шрифт и инструкция. Просмотри montazh.py, прежде чем запускать.
+4. Прочитай kit/INSTRUCTION.md и сделай всё по разделу «Только субтитры», вид субтитров: &quot;soya&quot;. Команды выполняй сам, мне объясняй простыми словами.
+5. Если нужно что-то установить или скачать (Python, модель речи, модель для лица и фигуры), сначала скажи мне, что именно, сколько весит и зачем.
+6. Перед полным рендером исправь ошибки в словах и посмотри пробные кадры: слова не закрывают глаза и рот и не выходят за край. Если фраза мешает, поменяй ей место (layout).
+7. Отдай готовый result.mp4 и весь текст субтитров, чтобы я проверил написание.
+
+Моё видео остаётся на моём компьютере, никуда его не загружай.</pre></details></div></article><article class="sb" style="--c:#E8173A"><div class="ph"><video src="media/sub-plashka.mp4" poster="media/sub-plashka.jpg" playsinline loop muted preload="none" aria-label="Пример субтитров Плашка"></video><button class="snd" type="button">Звук</button></div><h3>Плашка</h3><p>Главное слово как принт на груди, остальные по одному в белой плашке с красной рамкой.</p><div class="pr"><button class="cp" type="button">Скопировать промпт</button><details><summary>Посмотреть промпт</summary><pre tabindex="0">Сделай на моём видео субтитры «Плашка».
+
+Как они выглядят: Главное слово как принт на груди, остальные по одному в белой плашке с красной рамкой.
+Пример: https://alamovtjk.github.io/montazh-style/media/sub-plashka.mp4
+
+Не придумывай свой вид, возьми готовый набор:
+1. Спроси у меня путь к видео, если я его ещё не дал. Исходник не меняй, монтаж и фон оставь как есть, камера может слегка приближаться.
+2. Создай новую папку и скачай в неё набор: https://alamovtjk.github.io/montazh-style/kit.zip
+   Проверь SHA-256 архива: 29b350a511d7c9c2ef2ec247afb7beee1d0de35a0a9ef7a915c13586ed6cc409
+   Если сумма другая, остановись и скажи мне.
+3. Распакуй архив. В нём обычный открытый код (Python и HTML), шрифт и инструкция. Просмотри montazh.py, прежде чем запускать.
+4. Прочитай kit/INSTRUCTION.md и сделай всё по разделу «Только субтитры», вид субтитров: &quot;plashka&quot;. Команды выполняй сам, мне объясняй простыми словами.
+5. Если нужно что-то установить или скачать (Python, модель речи, модель для лица и фигуры), сначала скажи мне, что именно, сколько весит и зачем.
+6. Перед полным рендером исправь ошибки в словах и посмотри пробные кадры: слова не закрывают глаза и рот и не выходят за край. Если фраза мешает, поменяй ей место (layout).
+7. Отдай готовый result.mp4 и весь текст субтитров, чтобы я проверил написание.
+
+Моё видео остаётся на моём компьютере, никуда его не загружай.</pre></details></div></article><article class="sb" style="--c:#D2244F"><div class="ph"><video src="media/sub-piksel.mp4" poster="media/sub-piksel.jpg" playsinline loop muted preload="none" aria-label="Пример субтитров Пиксель"></video><button class="snd" type="button">Звук</button></div><h3>Пиксель</h3><p>Квадратные объёмные буквы двух цветов рассыпаны по телу, рядом строка от руки и бумажные ярлыки.</p><div class="pr"><button class="cp" type="button">Скопировать промпт</button><details><summary>Посмотреть промпт</summary><pre tabindex="0">Сделай на моём видео субтитры «Пиксель».
+
+Как они выглядят: Квадратные объёмные буквы двух цветов рассыпаны по телу, рядом строка от руки и бумажные ярлыки.
+Пример: https://alamovtjk.github.io/montazh-style/media/sub-piksel.mp4
+
+Не придумывай свой вид, возьми готовый набор:
+1. Спроси у меня путь к видео, если я его ещё не дал. Исходник не меняй, монтаж и фон оставь как есть, камера может слегка приближаться.
+2. Создай новую папку и скачай в неё набор: https://alamovtjk.github.io/montazh-style/kit.zip
+   Проверь SHA-256 архива: 29b350a511d7c9c2ef2ec247afb7beee1d0de35a0a9ef7a915c13586ed6cc409
+   Если сумма другая, остановись и скажи мне.
+3. Распакуй архив. В нём обычный открытый код (Python и HTML), шрифт и инструкция. Просмотри montazh.py, прежде чем запускать.
+4. Прочитай kit/INSTRUCTION.md и сделай всё по разделу «Только субтитры», вид субтитров: &quot;piksel&quot;. Команды выполняй сам, мне объясняй простыми словами.
+5. Если нужно что-то установить или скачать (Python, модель речи, модель для лица и фигуры), сначала скажи мне, что именно, сколько весит и зачем.
+6. Перед полным рендером исправь ошибки в словах и посмотри пробные кадры: слова не закрывают глаза и рот и не выходят за край. Если фраза мешает, поменяй ей место (layout).
+7. Отдай готовый result.mp4 и весь текст субтитров, чтобы я проверил написание.
+
+Моё видео остаётся на моём компьютере, никуда его не загружай.</pre></details></div></article><article class="sb" style="--c:#FFD23C"><div class="ph"><video src="media/sub-orbita.mp4" poster="media/sub-orbita.jpg" playsinline loop muted preload="none" aria-label="Пример субтитров Орбита"></video><button class="snd" type="button">Звук</button></div><h3>Орбита</h3><p>Слова вылетают из-за спины, проходят по кругу и встают перед грудью, а потом уходят обратно за спину.</p><div class="pr"><button class="cp" type="button">Скопировать промпт</button><details><summary>Посмотреть промпт</summary><pre tabindex="0">Сделай на моём видео субтитры «Орбита».
+
+Как они выглядят: Слова вылетают из-за спины, проходят по кругу и встают перед грудью, а потом уходят обратно за спину.
+Пример: https://alamovtjk.github.io/montazh-style/media/sub-orbita.mp4
+
+Не придумывай свой вид, возьми готовый набор:
+1. Спроси у меня путь к видео, если я его ещё не дал. Исходник не меняй, монтаж и фон оставь как есть, камера может слегка приближаться.
+2. Создай новую папку и скачай в неё набор: https://alamovtjk.github.io/montazh-style/kit.zip
+   Проверь SHA-256 архива: 29b350a511d7c9c2ef2ec247afb7beee1d0de35a0a9ef7a915c13586ed6cc409
+   Если сумма другая, остановись и скажи мне.
+3. Распакуй архив. В нём обычный открытый код (Python и HTML), шрифт и инструкция. Просмотри montazh.py, прежде чем запускать.
+4. Прочитай kit/INSTRUCTION.md и сделай всё по разделу «Только субтитры», вид субтитров: &quot;orbita&quot;. Команды выполняй сам, мне объясняй простыми словами.
+5. Если нужно что-то установить или скачать (Python, модель речи, модель для лица и фигуры), сначала скажи мне, что именно, сколько весит и зачем.
+6. Перед полным рендером исправь ошибки в словах и посмотри пробные кадры: слова не закрывают глаза и рот и не выходят за край. Если фраза мешает, поменяй ей место (layout).
+7. Отдай готовый result.mp4 и весь текст субтитров, чтобы я проверил написание.
+
+Моё видео остаётся на моём компьютере, никуда его не загружай.</pre></details></div></article><article class="sb" style="--c:#FF7AA8"><div class="ph"><video src="media/sub-steklo.mp4" poster="media/sub-steklo.jpg" playsinline loop muted preload="none" aria-label="Пример субтитров Стекло"></video><button class="snd" type="button">Звук</button></div><h3>Стекло</h3><p>Прозрачные стеклянные плитки прилетают по одной, фон за ними преломляется, по стеклу бежит блик.</p><div class="pr"><button class="cp" type="button">Скопировать промпт</button><details><summary>Посмотреть промпт</summary><pre tabindex="0">Сделай на моём видео субтитры «Стекло».
+
+Как они выглядят: Прозрачные стеклянные плитки прилетают по одной, фон за ними преломляется, по стеклу бежит блик.
+Пример: https://alamovtjk.github.io/montazh-style/media/sub-steklo.mp4
+
+Не придумывай свой вид, возьми готовый набор:
+1. Спроси у меня путь к видео, если я его ещё не дал. Исходник не меняй, монтаж и фон оставь как есть, камера может слегка приближаться.
+2. Создай новую папку и скачай в неё набор: https://alamovtjk.github.io/montazh-style/kit.zip
+   Проверь SHA-256 архива: 29b350a511d7c9c2ef2ec247afb7beee1d0de35a0a9ef7a915c13586ed6cc409
+   Если сумма другая, остановись и скажи мне.
+3. Распакуй архив. В нём обычный открытый код (Python и HTML), шрифт и инструкция. Просмотри montazh.py, прежде чем запускать.
+4. Прочитай kit/INSTRUCTION.md и сделай всё по разделу «Только субтитры», вид субтитров: &quot;steklo&quot;. Команды выполняй сам, мне объясняй простыми словами.
+5. Если нужно что-то установить или скачать (Python, модель речи, модель для лица и фигуры), сначала скажи мне, что именно, сколько весит и зачем.
+6. Перед полным рендером исправь ошибки в словах и посмотри пробные кадры: слова не закрывают глаза и рот и не выходят за край. Если фраза мешает, поменяй ей место (layout).
+7. Отдай готовый result.mp4 и весь текст субтитров, чтобы я проверил написание.
+
+Моё видео остаётся на моём компьютере, никуда его не загружай.</pre></details></div></article><article class="sb" style="--c:#FFCB6B"><div class="ph"><video src="media/sub-ten.mp4" poster="media/sub-ten.jpg" playsinline loop muted preload="none" aria-label="Пример субтитров Тень"></video><button class="snd" type="button">Звук</button></div><h3>Тень</h3><p>Лампа качается, и главное слово качается на стене огромной тенью за спиной.</p><div class="pr"><button class="cp" type="button">Скопировать промпт</button><details><summary>Посмотреть промпт</summary><pre tabindex="0">Сделай на моём видео субтитры «Тень».
+
+Как они выглядят: Лампа качается, и главное слово качается на стене огромной тенью за спиной.
+Пример: https://alamovtjk.github.io/montazh-style/media/sub-ten.mp4
+
+Не придумывай свой вид, возьми готовый набор:
+1. Спроси у меня путь к видео, если я его ещё не дал. Исходник не меняй, монтаж и фон оставь как есть, камера может слегка приближаться.
+2. Создай новую папку и скачай в неё набор: https://alamovtjk.github.io/montazh-style/kit.zip
+   Проверь SHA-256 архива: 29b350a511d7c9c2ef2ec247afb7beee1d0de35a0a9ef7a915c13586ed6cc409
+   Если сумма другая, остановись и скажи мне.
+3. Распакуй архив. В нём обычный открытый код (Python и HTML), шрифт и инструкция. Просмотри montazh.py, прежде чем запускать.
+4. Прочитай kit/INSTRUCTION.md и сделай всё по разделу «Только субтитры», вид субтитров: &quot;ten&quot;. Команды выполняй сам, мне объясняй простыми словами.
+5. Если нужно что-то установить или скачать (Python, модель речи, модель для лица и фигуры), сначала скажи мне, что именно, сколько весит и зачем.
+6. Перед полным рендером исправь ошибки в словах и посмотри пробные кадры: слова не закрывают глаза и рот и не выходят за край. Если фраза мешает, поменяй ей место (layout).
+7. Отдай готовый result.mp4 и весь текст субтитров, чтобы я проверил написание.
+
+Моё видео остаётся на моём компьютере, никуда его не загружай.</pre></details></div></article><article class="sb" style="--c:#F6C445"><div class="ph"><video src="media/sub-suzane.mp4" poster="media/sub-suzane.jpg" playsinline loop muted preload="none" aria-label="Пример субтитров Сюзане"></video><button class="snd" type="button">Звук</button></div><h3>Сюзане</h3><p>Иголка вышивает слово нитками, стежок за стежком, а за головой распускается таджикский узор.</p><div class="pr"><button class="cp" type="button">Скопировать промпт</button><details><summary>Посмотреть промпт</summary><pre tabindex="0">Сделай на моём видео субтитры «Сюзане».
+
+Как они выглядят: Иголка вышивает слово нитками, стежок за стежком, а за головой распускается таджикский узор.
+Пример: https://alamovtjk.github.io/montazh-style/media/sub-suzane.mp4
+
+Не придумывай свой вид, возьми готовый набор:
+1. Спроси у меня путь к видео, если я его ещё не дал. Исходник не меняй, монтаж и фон оставь как есть, камера может слегка приближаться.
+2. Создай новую папку и скачай в неё набор: https://alamovtjk.github.io/montazh-style/kit.zip
+   Проверь SHA-256 архива: 29b350a511d7c9c2ef2ec247afb7beee1d0de35a0a9ef7a915c13586ed6cc409
+   Если сумма другая, остановись и скажи мне.
+3. Распакуй архив. В нём обычный открытый код (Python и HTML), шрифт и инструкция. Просмотри montazh.py, прежде чем запускать.
+4. Прочитай kit/INSTRUCTION.md и сделай всё по разделу «Только субтитры», вид субтитров: &quot;suzane&quot;. Команды выполняй сам, мне объясняй простыми словами.
+5. Если нужно что-то установить или скачать (Python, модель речи, модель для лица и фигуры), сначала скажи мне, что именно, сколько весит и зачем.
+6. Перед полным рендером исправь ошибки в словах и посмотри пробные кадры: слова не закрывают глаза и рот и не выходят за край. Если фраза мешает, поменяй ей место (layout).
+7. Отдай готовый result.mp4 и весь текст субтитров, чтобы я проверил написание.
+
+Моё видео остаётся на моём компьютере, никуда его не загружай.</pre></details></div></article><article class="sb" style="--c:#FF7A2F"><div class="ph"><video src="media/sub-magnit.mp4" poster="media/sub-magnit.jpg" playsinline loop muted preload="none" aria-label="Пример субтитров Магнит"></video><button class="snd" type="button">Звук</button></div><h3>Магнит</h3><p>Куча пластиковых букв внизу подпрыгивает, буквы собираются в слово и падают обратно.</p><div class="pr"><button class="cp" type="button">Скопировать промпт</button><details><summary>Посмотреть промпт</summary><pre tabindex="0">Сделай на моём видео субтитры «Магнит».
+
+Как они выглядят: Куча пластиковых букв внизу подпрыгивает, буквы собираются в слово и падают обратно.
+Пример: https://alamovtjk.github.io/montazh-style/media/sub-magnit.mp4
+
+Не придумывай свой вид, возьми готовый набор:
+1. Спроси у меня путь к видео, если я его ещё не дал. Исходник не меняй, монтаж и фон оставь как есть, камера может слегка приближаться.
+2. Создай новую папку и скачай в неё набор: https://alamovtjk.github.io/montazh-style/kit.zip
+   Проверь SHA-256 архива: 29b350a511d7c9c2ef2ec247afb7beee1d0de35a0a9ef7a915c13586ed6cc409
+   Если сумма другая, остановись и скажи мне.
+3. Распакуй архив. В нём обычный открытый код (Python и HTML), шрифт и инструкция. Просмотри montazh.py, прежде чем запускать.
+4. Прочитай kit/INSTRUCTION.md и сделай всё по разделу «Только субтитры», вид субтитров: &quot;magnit&quot;. Команды выполняй сам, мне объясняй простыми словами.
+5. Если нужно что-то установить или скачать (Python, модель речи, модель для лица и фигуры), сначала скажи мне, что именно, сколько весит и зачем.
+6. Перед полным рендером исправь ошибки в словах и посмотри пробные кадры: слова не закрывают глаза и рот и не выходят за край. Если фраза мешает, поменяй ей место (layout).
+7. Отдай готовый result.mp4 и весь текст субтитров, чтобы я проверил написание.
+
+Моё видео остаётся на моём компьютере, никуда его не загружай.</pre></details></div></article></div></div></section></main>
+<section class="need"><div class="w"><h2>Перед началом</h2><div class="g">
+<div><h3>Какой Claude нужен</h3><p>Нужен компьютер с Claude Code или вкладкой Code в приложении Claude. Обычный чат в браузере и на телефоне не подойдёт: ему нельзя запускать программы на вашем компьютере.</p></div>
+<div><h3>Сколько это длится</h3><p>В первый раз дольше: Claude поставит нужные программы. Потом время зависит от компьютера и длины ролика. Лучше всего ролики до 40 секунд.</p></div>
+<div><h3>Куда уходит моё видео</h3><p>Набор обрабатывает видео на вашем компьютере и никуда его не загружает. Для проверки Claude смотрит отдельные кадры и текст речи.</p></div>
+<div><h3>Будет точно так же?</h3><p>Стиль, движение, переходы и звук те же. Слова, предметы и ритм будут ваши, из вашей речи. На Mac буквы немного другие: там используется шрифт Montserrat.</p></div>
+</div></div></section>
+<footer><div class="w">Стиль монтажей. Монтаж делает ваш Claude, набор открытый и бесплатный.</div></footer>
+<script>{
+const rm=matchMedia('(prefers-reduced-motion:reduce)').matches,vs=[...document.querySelectorAll('video')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&!rm)v.play().catch(()=>{});else{v.pause()}}),{threshold:.35});vs.forEach(v=>io.observe(v));
+document.querySelectorAll('.snd').forEach(b=>b.onclick=()=>{const v=b.previousElementSibling,on=v.muted;vs.forEach(x=>{x.muted=true;x.nextElementSibling.textContent='Звук'});if(on){v.muted=false;v.currentTime=0;v.play();b.textContent='Без звука'}});
+document.querySelectorAll('.cp').forEach(b=>b.onclick=async()=>{const p=b.closest('.pr').querySelector('pre');let ok=true;try{await navigator.clipboard.writeText(p.textContent)}catch{const r=document.createRange();r.selectNodeContents(p);const s=getSelection();s.removeAllRanges();s.addRange(r);ok=document.execCommand('copy')}b.textContent=ok?'Скопировано':'Выделено, нажмите Ctrl+C';b.classList.toggle('ok',ok);setTimeout(()=>{b.textContent='Скопировать промпт';b.classList.remove('ok')},2200)});
+}</script></body></html>
